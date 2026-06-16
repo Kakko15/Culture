@@ -582,7 +582,7 @@
         .slide.active {
             opacity: 1;
             transform: translateX(0) scale(1);
-            pointer-events: all;
+            pointer-events: auto;
             z-index: 2;
         }
 
@@ -609,7 +609,77 @@
             from { opacity: 0; transform: translateY(30px); filter: blur(4px); }
             to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
-        
+
+        /* Highly-creative modern entry animations */
+        @keyframes title-reveal {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) skewY(2deg) scale(0.96); 
+                filter: blur(12px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) skewY(0) scale(1); 
+                filter: blur(0); 
+            }
+        }
+
+        @keyframes subtitle-reveal {
+            from { 
+                opacity: 0; 
+                transform: translateY(35px); 
+                filter: blur(6px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+                filter: blur(0); 
+            }
+        }
+
+        @keyframes badge-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes group-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glowing blob coordinates and custom floats */
+        @keyframes orb-float-1 {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.08); }
+            66% { transform: translate(-30px, 20px) scale(0.92); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        @keyframes orb-float-2 {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-50px, 30px) scale(0.94); }
+            66% { transform: translate(25px, -50px) scale(1.12); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        @keyframes orb-float-3 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
         .title-slide-bg {
             position: absolute;
             top: 0;
@@ -621,35 +691,67 @@
             pointer-events: none;
         }
 
-        .title-orb-1, .title-orb-2 {
+        .title-grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(128, 128, 128, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(128, 128, 128, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.8;
+            /* Fade the grid out across the left (title) area so no vertical grid line
+               lands on the heading's left edge; keep it as subtle texture on the right. */
+            mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 78%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 78%);
+        }
+
+        body.dark-theme .title-grid-overlay {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .title-orb-1, .title-orb-2, .title-orb-3 {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.35;
-            animation: float 10s ease-in-out infinite;
+            filter: blur(90px);
+            opacity: 0.32;
         }
 
         .title-orb-1 {
-            width: 350px;
-            height: 350px;
-            background: rgba(26, 115, 232, 0.5);
-            top: -100px;
-            right: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(26, 115, 232, 0.4) 0%, rgba(26, 115, 232, 0) 70%);
+            top: -10%;
+            right: -10%;
+            animation: orb-float-1 15s ease-in-out infinite;
         }
 
         .title-orb-2 {
             width: 450px;
             height: 450px;
-            background: rgba(126, 34, 206, 0.4);
-            bottom: -150px;
-            left: -100px;
-            animation-delay: -5s;
+            background: radial-gradient(circle, rgba(126, 34, 206, 0.35) 0%, rgba(126, 34, 206, 0) 70%);
+            bottom: -15%;
+            left: -10%;
+            animation: orb-float-2 18s ease-in-out infinite;
         }
 
-        .slide.active .stagger-1 { animation: stagger-fade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s; opacity: 0; }
-        .slide.active .stagger-2 { animation: stagger-fade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.4s; opacity: 0; }
-        .slide.active .stagger-3 { animation: stagger-fade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.6s; opacity: 0; }
-        .slide.active .stagger-4 { animation: stagger-fade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.8s; opacity: 0; }
+        .title-orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(15, 157, 88, 0.22) 0%, rgba(15, 157, 88, 0) 70%);
+            top: 40%;
+            right: 15%;
+            animation: orb-float-3 12s ease-in-out infinite;
+        }
+
+        .slide.active .stagger-1 { animation: badge-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s; opacity: 0; }
+        .slide.active .stagger-2 { animation: title-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.25s; opacity: 0; }
+        .slide.active .stagger-3 { animation: subtitle-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s; opacity: 0; }
+        .slide.active .stagger-4 { animation: group-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.55s; opacity: 0; }
 
         /* Creative Slide Background Accents */
         .slide::before {
@@ -695,6 +797,187 @@
             background: linear-gradient(135deg, #a8c7fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        .title-slide-heading {
+            font-size: 3.6em !important;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1a73e8, #7e22ce, #1a73e8);
+            background-size: 200% auto;
+            animation: title-gradient 6s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.15em;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+
+        body.dark-theme .title-slide-heading {
+            background: linear-gradient(135deg, #a8c7fa, #c084fc, #a8c7fa);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-left-content {
+            position: relative;
+            z-index: 1;
+            width: 58%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* 3D Floating Card Stack */
+        .title-visual-container {
+            position: absolute;
+            right: 4%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22em;
+            height: 23.5em;
+            perspective: 70em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateY(-25deg) rotateX(15deg) rotateZ(-5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .card-stack:hover {
+            transform: rotateY(-15deg) rotateX(10deg) rotateZ(-2deg);
+        }
+
+        .floating-card {
+            position: absolute;
+            width: 14.5em;
+            height: 17.2em;
+            border-radius: 1.4em;
+            padding: 1.4em;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(1.1em);
+            -webkit-backdrop-filter: blur(1.1em);
+            box-shadow: 0 1em 2.5em rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(128, 128, 128, 0.15);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body.dark-theme .floating-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 1em 2.5em rgba(0, 0, 0, 0.3);
+        }
+
+        /* Card 1: Language */
+        .card-1 {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.2) 0%, rgba(26, 115, 232, 0.05) 100%);
+            border-color: rgba(26, 115, 232, 0.4);
+            transform: translateZ(3.5em);
+            animation: card-float-1 6s ease-in-out infinite;
+            top: 1.38em;
+            left: 1.38em;
+        }
+
+        /* Card 2: Values */
+        .card-2 {
+            background: linear-gradient(135deg, rgba(126, 34, 206, 0.2) 0%, rgba(126, 34, 206, 0.05) 100%);
+            border-color: rgba(126, 34, 206, 0.4);
+            transform: translateZ(1.4em) scale(0.95);
+            animation: card-float-2 7s ease-in-out infinite;
+            top: 2.76em;
+            left: 4.14em;
+        }
+
+        /* Card 3: Identity */
+        .card-3 {
+            background: linear-gradient(135deg, rgba(15, 157, 88, 0.18) 0%, rgba(15, 157, 88, 0.05) 100%);
+            border-color: rgba(15, 157, 88, 0.35);
+            transform: translateZ(-0.7em) scale(0.9);
+            animation: card-float-3 8s ease-in-out infinite;
+            top: 4.14em;
+            left: 6.9em;
+        }
+
+        /* Glowing backdrops for the cards */
+        .floating-card::after {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%; right: -10%; bottom: -10%;
+            background: inherit;
+            filter: blur(2.1em);
+            opacity: 0.4;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .card-icon {
+            width: 3em;
+            height: 3em;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4em;
+            box-shadow: 0 0.3em 0.7em rgba(0,0,0,0.05);
+        }
+
+        body.dark-theme .card-icon {
+            background: rgba(30, 30, 30, 0.85);
+        }
+
+        .card-content h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 0.3em;
+            color: var(--text-primary);
+        }
+
+        .card-content p {
+            font-size: 0.75em !important;
+            color: var(--text-secondary);
+            margin: 0 !important;
+            line-height: 1.4 !important;
+        }
+
+        @keyframes card-float-1 {
+            0%, 100% { transform: translateZ(3.5em) translateY(0); }
+            50% { transform: translateZ(3.5em) translateY(-0.8em); }
+        }
+        @keyframes card-float-2 {
+            0%, 100% { transform: translateZ(1.4em) scale(0.95) translateY(0); }
+            50% { transform: translateZ(1.4em) scale(0.95) translateY(-0.55em); }
+        }
+        @keyframes card-float-3 {
+            0%, 100% { transform: translateZ(-0.7em) scale(0.9) translateY(0); }
+            50% { transform: translateZ(-0.7em) scale(0.9) translateY(-0.35em); }
+        }
+
+        @keyframes visual-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(60px);
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+                filter: blur(0);
+            }
+        }
+        .slide.active .title-visual-container {
+            animation: visual-reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.5s;
+            opacity: 0;
         }
 
         .slide h2 {
@@ -807,12 +1090,13 @@
 
         /* Group members card layout */
         .team-members-container {
-            margin-top: 1.5em;
-            border-top: 1px solid var(--border-color);
-            padding-top: 1em;
+            margin-top: 2.2em;
+            border-top: 1px solid transparent;
+            border-image: linear-gradient(to right, var(--border-color) 0%, rgba(128, 128, 128, 0.15) 70%, transparent 100%) 1;
+            padding-top: 1.2em;
             display: flex;
             flex-direction: column;
-            gap: 0.6em;
+            gap: 0.8em;
         }
 
         .team-member-row {
@@ -821,18 +1105,34 @@
             gap: 1.2em;
         }
 
-        .member-avatar {
-            width: 2em;
-            height: 2em;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 0.85em;
-            color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        .team-member-pill {
+            padding: 0.6em 1.4em !important;
+            border-radius: 50px !important;
+            background: rgba(240, 244, 249, 0.45);
+            border: 1px solid rgba(196, 199, 197, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            cursor: pointer;
+            margin-top: 0.5em;
+        }
+
+        .team-member-pill:hover {
+            transform: translateY(-3px) scale(1.03) !important;
+            background: rgba(26, 115, 232, 0.08);
+            border-color: var(--google-blue);
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.15);
+        }
+
+        body.dark-theme .team-member-pill {
+            background: rgba(45, 45, 45, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-theme .team-member-pill:hover {
+            background: rgba(168, 199, 250, 0.1);
+            border-color: var(--google-blue);
+            box-shadow: 0 8px 24px rgba(168, 199, 250, 0.22);
         }
 
         .member-info {
@@ -924,31 +1224,6 @@
             color: var(--text-primary);
         }
 
-        /* --- Fullscreen Presentation controls overlay --- */
-        .presenter-overlay-toolbar {
-            display: none; /* Active in fullscreen */
-            position: absolute;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(40px);
-            background-color: rgba(30, 31, 32, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 28px;
-            padding: 8px 16px;
-            align-items: center;
-            gap: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            z-index: 1000;
-            transition: opacity 0.4s, transform 0.4s;
-            opacity: 0;
-            color: #e3e3e3;
-        }
-
-        .presenter-overlay-toolbar.visible {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
         /* Presenter-only speaker notes overlay — shown over the slide while in fullscreen. */
         .presenter-notes-overlay {
             display: none;
@@ -970,11 +1245,6 @@
 
         .canvas-container.fullscreen-view.presenter-notes-on .presenter-notes-overlay {
             display: flex;
-        }
-
-        /* Lift the floating controls above the notes overlay when notes are shown. */
-        .canvas-container.fullscreen-view.presenter-notes-on .presenter-overlay-toolbar {
-            bottom: calc(26vh + 16px);
         }
 
         .presenter-notes-overlay .pn-header {
@@ -1052,26 +1322,6 @@
             background-color: rgba(255, 255, 255, 0.2);
         }
 
-        /* Laser pointer canvas layer */
-        #laser-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-            pointer-events: none;
-            display: none;
-        }
-
-        .canvas-viewport.laser-active {
-            cursor: none; /* Hide default cursor */
-        }
-
-        .canvas-viewport.laser-active #laser-canvas {
-            display: block;
-            pointer-events: auto; /* Allow mouse movement reading */
-        }
 
         /* --- Fullscreen Mode Styles --- */
         .canvas-container.fullscreen-view {
@@ -1109,7 +1359,7 @@
 
         .modal-overlay.open {
             opacity: 1;
-            pointer-events: all;
+            pointer-events: auto;
         }
 
         .google-modal {
@@ -1439,7 +1689,8 @@
             }
             
             /* Hide the web app UI interface */
-            .google-header, .slide-sidebar, .speaker-notes-panel, .presenter-overlay-toolbar, .presenter-notes-overlay, .modal-overlay {
+            .google-header, .slide-sidebar, .speaker-notes-panel, .presenter-notes-overlay, .modal-overlay,
+            .sidebar-toggle-ribbon, .citation-tooltip, .toast-container {
                 display: none !important;
             }
             
@@ -1448,7 +1699,7 @@
                 display: block !important;
                 position: static !important;
                 height: auto !important;
-                width: 100% !important;
+                width: 16in !important;
                 overflow: visible !important;
                 padding: 0 !important;
                 margin: 0 !important;
@@ -1457,15 +1708,15 @@
             }
 
             .canvas-viewport {
-                /* Since paper is 16in wide, use vw relative to 16in to mimic the 960px JS font scaler */
-                font-size: 1.51vw !important; 
+                /* Use absolute inches for font size to match 14.5px at 960px width (14.5/960 * 16in) */
+                font-size: 0.24166in !important; 
             }
             
             /* Extract all slides from absolute positioning stack and force one per page */
             .slide {
                 position: relative !important;
-                width: 100vw !important;
-                height: 100vh !important;
+                width: 16in !important;
+                height: 9in !important;
                 page-break-after: always !important;
                 break-after: page !important;
                 page-break-inside: avoid !important;
@@ -1478,6 +1729,12 @@
                 visibility: visible !important;
                 box-sizing: border-box !important;
                 background-color: var(--slide-bg) !important;
+            }
+
+            .slide:last-of-type,
+            .slide:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
             }
             
             /* Force animated elements to be fully visible since print disables animations */
@@ -1608,47 +1865,77 @@
                 <!-- Scaled Slide Canvas Frame -->
                 <div class="canvas-viewport" id="canvasViewport">
                     
-                    <!-- Laser pointer trail canvas -->
-                    <canvas id="laser-canvas"></canvas>
 
                     <!-- ================================================================ -->
                     <!-- SLIDE 1: Title Slide -->
                     <!-- ================================================================ -->
                     <div class="slide active" data-layout="title" data-notes="Welcome everyone to our presentation on Culture and Cultural Identity. Culture and cultural identity are closely connected concepts that help explain how individuals and groups understand themselves and interact with society. In this presentation we define what culture is, look at its elements and characteristics, explain what cultural identity is and its components, explore the relationship between the two, identify the factors that influence cultural identity, discuss why these concepts are important on a personal, social, and global level, examine culture and cultural identity in modern society, and close with a conclusion. Our group consists of Carlo Gallardo, Brave Garay, and Jan Gaspar.">
                         <div class="title-slide-bg">
+                            <div class="title-grid-overlay"></div>
                             <div class="title-orb-1"></div>
                             <div class="title-orb-2"></div>
+                            <div class="title-orb-3"></div>
                         </div>
-                        <div style="position: relative; z-index: 1; width: 100%;">
+                        <div class="title-left-content">
                             <div class="slide-banner-badge stagger-1">
                                 <span class="material-symbols-rounded" style="font-size: 16px;">diversity_3</span>
                                 A Shared Way of Life & Sense of Belonging
                             </div>
                             <div class="stagger-2">
-                                <h1 style="background: linear-gradient(135deg, #1a73e8, #7e22ce, #1a73e8); background-size: 200% auto; animation: title-gradient 5s ease infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.1em;">Culture and Cultural Identity</h1>
+                                <h1 class="title-slide-heading">Culture and Cultural Identity</h1>
                             </div>
-                            <p class="stagger-3" style="font-size: 1.45em; color: var(--text-primary); font-family: 'Outfit', sans-serif; font-weight: 300;">Understanding the shared way of life and the sense of belonging that shape who we are.</p>
+                            <p class="stagger-3" style="font-size: 1.35em; color: var(--text-primary); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.45; margin-bottom: 1em;">Understanding the shared way of life and the sense of belonging that shape who we are.</p>
                             
                             <div class="team-members-container stagger-4">
                                 <p style="color: var(--text-tertiary); font-size: 0.85em; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0px;">Group Members</p>
-                                <div style="display: flex; gap: 1.5em; flex-wrap: wrap;">
-                                    <div class="team-member-row glass-panel" style="padding: 0.6em 1.2em; border-radius: 50px; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); margin-top: 0.5em; align-items: center;">
-                                        <div class="member-avatar" style="background-color: var(--google-blue);">GA</div>
+                                <div style="display: flex; gap: 1.2em; flex-wrap: wrap;">
+                                    <div class="team-member-row team-member-pill">
                                         <div class="member-info" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.2;">
                                             <span class="member-name" style="font-weight: 600; font-family: 'Outfit', sans-serif; font-size: 0.95em;">Carlo Rossi P. Gallardo</span>
                                         </div>
                                     </div>
-                                    <div class="team-member-row glass-panel" style="padding: 0.6em 1.2em; border-radius: 50px; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); margin-top: 0.5em; align-items: center;">
-                                        <div class="member-avatar" style="background-color: var(--google-red);">GY</div>
+                                    <div class="team-member-row team-member-pill">
                                         <div class="member-info" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.2;">
                                             <span class="member-name" style="font-weight: 600; font-family: 'Outfit', sans-serif; font-size: 0.95em;">Brave Jerome D. Garay</span>
                                         </div>
                                     </div>
-                                    <div class="team-member-row glass-panel" style="padding: 0.6em 1.2em; border-radius: 50px; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); margin-top: 0.5em; align-items: center;">
-                                        <div class="member-avatar" style="background-color: var(--google-yellow);">GR</div>
+                                    <div class="team-member-row team-member-pill">
                                         <div class="member-info" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.2;">
                                             <span class="member-name" style="font-weight: 600; font-family: 'Outfit', sans-serif; font-size: 0.95em;">Jan Brevhen A. Gaspar</span>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Floating Visual Stack -->
+                        <div class="title-visual-container">
+                            <div class="card-stack">
+                                <div class="floating-card card-1">
+                                    <div class="card-icon" style="color: var(--google-blue);">
+                                        <span class="material-symbols-rounded">translate</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <h4>Language</h4>
+                                        <p>Expresses culture and preserves community heritage.</p>
+                                    </div>
+                                </div>
+                                <div class="floating-card card-2">
+                                    <div class="card-icon" style="color: var(--chip-text-purple);">
+                                        <span class="material-symbols-rounded">favorite</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <h4>Values</h4>
+                                        <p>Guides behavior, actions, and sets core beliefs.</p>
+                                    </div>
+                                </div>
+                                <div class="floating-card card-3">
+                                    <div class="card-icon" style="color: var(--google-green);">
+                                        <span class="material-symbols-rounded">fingerprint</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <h4>Identity</h4>
+                                        <p>Provides a deep personal sense of belonging.</p>
                                     </div>
                                 </div>
                             </div>
@@ -2046,24 +2333,6 @@
 
                 </div>
 
-                <!-- Floating Presentation Controls overlay -->
-                <div class="presenter-overlay-toolbar" id="presenterToolbar">
-                    <div class="toolbar-group">
-                        <button class="toolbar-btn material-symbols-rounded" onclick="prevSlide()" id="pPrevBtn" title="Previous slide (Left Arrow)">arrow_back</button>
-                        <button class="toolbar-btn material-symbols-rounded" onclick="togglePlay()" id="pPlayBtn" title="Auto play presentation">play_arrow</button>
-                        <button class="toolbar-btn material-symbols-rounded" onclick="nextSlide()" id="pNextBtn" title="Next slide (Right Arrow/Space)">arrow_forward</button>
-                    </div>
-                    <div class="toolbar-divider"></div>
-                    <span class="slide-counter-nav" id="pCounter">Slide 1 of 13</span>
-                    <div class="toolbar-divider"></div>
-                    <div class="toolbar-group">
-                        <button class="toolbar-btn material-symbols-rounded" onclick="toggleLaserPointer()" id="pLaserBtn" title="Toggle laser pointer">mode_laser_pointer</button>
-                        <button class="toolbar-btn material-symbols-rounded" onclick="toggleNotes()" id="pNotesBtn" title="Toggle speaker notes (N)">speaker_notes</button>
-                        <button class="toolbar-btn material-symbols-rounded" onclick="openShortcutsModal()" title="Keyboard shortcuts info">keyboard</button>
-                        <button class="toolbar-btn material-symbols-rounded" onclick="exitPresentation()" title="Exit Presentation (Esc)">close_fullscreen</button>
-                    </div>
-                </div>
-
                 <!-- Presenter-only speaker notes overlay (rendered inside the fullscreen element) -->
                 <div class="presenter-notes-overlay" id="presenterNotesOverlay">
                     <div class="pn-header">
@@ -2073,6 +2342,119 @@
                     </div>
                     <div class="pn-body" id="presenterNotesBody"></div>
                 </div>
+
+                <!-- Modals Layout (Moved inside canvasContainer for Fullscreen Presentation Mode visibility) -->
+                
+                <!-- Share Dialog Modal -->
+                <div class="modal-overlay" id="shareModal" onclick="closeShareModal()">
+                    <div class="google-modal" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Share "Culture and Cultural Identity"</h2>
+                            <button class="icon-btn-small material-symbols-rounded" onclick="closeShareModal()">close</button>
+                        </div>
+                        <div class="modal-body">
+                            <div style="font-size: 14px; font-weight: 500; margin-bottom: 4px; color: var(--text-primary);">People with access</div>
+                            
+                            <div class="share-row">
+                                <div class="share-row-left">
+                                    <div class="avatar-small" style="background-color: var(--google-blue);">CG</div>
+                                    <div class="share-user-info">
+                                        <span class="share-user-name">Carlo Rossi Pabinguit Gallardo</span>
+                                        <span class="share-user-email">cgallardo@example.com</span>
+                                    </div>
+                                </div>
+                                <span class="share-user-role">Owner</span>
+                            </div>
+
+                            <div class="share-row">
+                                <div class="share-row-left">
+                                    <div class="avatar-small" style="background-color: var(--google-red);">BG</div>
+                                    <div class="share-user-info">
+                                        <span class="share-user-name">Brave Jerome Delos Reyes Garay</span>
+                                        <span class="share-user-email">bgaray@example.com</span>
+                                    </div>
+                                </div>
+                                <span class="share-user-role">Editor</span>
+                            </div>
+
+                            <div class="share-row">
+                                <div class="share-row-left">
+                                    <div class="avatar-small" style="background-color: var(--google-yellow);">JG</div>
+                                    <div class="share-user-info">
+                                        <span class="share-user-name">Jan Brevhen Agustin Gaspar</span>
+                                        <span class="share-user-email">jgaspar@example.com</span>
+                                    </div>
+                                </div>
+                                <span class="share-user-role">Editor</span>
+                            </div>
+
+                            <div class="dropdown-divider"></div>
+                            
+                            <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">General access</div>
+                            <div class="share-row" style="align-items: flex-start;">
+                                <div class="share-row-left" style="align-items: flex-start;">
+                                    <span class="material-symbols-rounded" style="color: var(--text-secondary); margin-top: 2px;">public</span>
+                                    <div class="share-user-info">
+                                        <span class="share-user-name">Anyone with the link</span>
+                                        <span class="share-user-email" style="font-size: 13px;">Anyone on the Internet with this link can view</span>
+                                    </div>
+                                </div>
+                                <span class="share-user-role">Viewer</span>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-text-google" onclick="copyLink()">
+                                <span class="material-symbols-rounded" style="font-size: 18px; vertical-align: middle; margin-right: 4px;">link</span>
+                                Copy link
+                            </button>
+                            <button class="btn-filled-google" onclick="closeShareModal()">Done</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard Shortcuts Modal -->
+                <div class="modal-overlay" id="shortcutsModal" onclick="closeShortcutsModal()">
+                    <div class="google-modal" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Keyboard Shortcuts</h2>
+                            <button class="icon-btn-small material-symbols-rounded" onclick="closeShortcutsModal()">close</button>
+                        </div>
+                        <div class="modal-body" style="gap: 20px;">
+                            <div class="shortcut-grid">
+                                <span>Next slide</span>
+                                <span class="shortcut-key">Right Arrow / Space</span>
+                                
+                                <span>Previous slide</span>
+                                <span class="shortcut-key">Left Arrow</span>
+                                
+                                <span>Enter Presentation View</span>
+                                <span class="shortcut-key">Ctrl + Enter</span>
+                                
+                                <span>Exit presentation</span>
+                                <span class="shortcut-key">Esc</span>
+                                
+                                <span>Toggle Theme (Dark/Light)</span>
+                                <span class="shortcut-key">Ctrl + D</span>
+                                
+
+                                <span>Toggle Speaker Notes</span>
+                                <span class="shortcut-key">N</span>
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="justify-content: flex-end;">
+                            <button class="btn-filled-google" onclick="closeShortcutsModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Float tooltips for citations -->
+                <div class="citation-tooltip" id="citationTooltip">
+                    <div class="citation-tooltip-header" id="citationTooltipHeader">Citation Detail</div>
+                    <div id="citationTooltipContent">Citation citation details here.</div>
+                </div>
+
+                <!-- Toast Notifications area -->
+                <div class="toast-container" id="toastContainer"></div>
 
             </div>
 
@@ -2084,123 +2466,6 @@
                 </div>
                 <textarea class="notes-textarea" id="notesTextarea" placeholder="Click to add speaker notes for presenter..." readonly></textarea>
             </footer>
-        </main>
-    </div>
-
-    <!-- Modals Layout -->
-    
-    <!-- Share Dialog Modal -->
-    <div class="modal-overlay" id="shareModal" onclick="closeShareModal()">
-        <div class="google-modal" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h2 class="modal-title">Share "Culture and Cultural Identity"</h2>
-                <button class="icon-btn-small material-symbols-rounded" onclick="closeShareModal()">close</button>
-            </div>
-            <div class="modal-body">
-                <div style="font-size: 14px; font-weight: 500; margin-bottom: 4px; color: var(--text-primary);">People with access</div>
-                
-                <div class="share-row">
-                    <div class="share-row-left">
-                        <div class="avatar-small" style="background-color: var(--google-blue);">CG</div>
-                        <div class="share-user-info">
-                            <span class="share-user-name">Carlo Rossi Pabinguit Gallardo</span>
-                            <span class="share-user-email">cgallardo@example.com</span>
-                        </div>
-                    </div>
-                    <span class="share-user-role">Owner</span>
-                </div>
-
-                <div class="share-row">
-                    <div class="share-row-left">
-                        <div class="avatar-small" style="background-color: var(--google-red);">BG</div>
-                        <div class="share-user-info">
-                            <span class="share-user-name">Brave Jerome Delos Reyes Garay</span>
-                            <span class="share-user-email">bgaray@example.com</span>
-                        </div>
-                    </div>
-                    <span class="share-user-role">Editor</span>
-                </div>
-
-                <div class="share-row">
-                    <div class="share-row-left">
-                        <div class="avatar-small" style="background-color: var(--google-yellow);">JG</div>
-                        <div class="share-user-info">
-                            <span class="share-user-name">Jan Brevhen Agustin Gaspar</span>
-                            <span class="share-user-email">jgaspar@example.com</span>
-                        </div>
-                    </div>
-                    <span class="share-user-role">Editor</span>
-                </div>
-
-                <div class="dropdown-divider"></div>
-                
-                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">General access</div>
-                <div class="share-row" style="align-items: flex-start;">
-                    <div class="share-row-left" style="align-items: flex-start;">
-                        <span class="material-symbols-rounded" style="color: var(--text-secondary); margin-top: 2px;">public</span>
-                        <div class="share-user-info">
-                            <span class="share-user-name">Anyone with the link</span>
-                            <span class="share-user-email" style="font-size: 13px;">Anyone on the Internet with this link can view</span>
-                        </div>
-                    </div>
-                    <span class="share-user-role">Viewer</span>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-text-google" onclick="copyLink()">
-                    <span class="material-symbols-rounded" style="font-size: 18px; vertical-align: middle; margin-right: 4px;">link</span>
-                    Copy link
-                </button>
-                <button class="btn-filled-google" onclick="closeShareModal()">Done</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Keyboard Shortcuts Modal -->
-    <div class="modal-overlay" id="shortcutsModal" onclick="closeShortcutsModal()">
-        <div class="google-modal" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h2 class="modal-title">Keyboard Shortcuts</h2>
-                <button class="icon-btn-small material-symbols-rounded" onclick="closeShortcutsModal()">close</button>
-            </div>
-            <div class="modal-body" style="gap: 20px;">
-                <div class="shortcut-grid">
-                    <span>Next slide</span>
-                    <span class="shortcut-key">Right Arrow / Space</span>
-                    
-                    <span>Previous slide</span>
-                    <span class="shortcut-key">Left Arrow</span>
-                    
-                    <span>Enter Presentation View</span>
-                    <span class="shortcut-key">Ctrl + Enter</span>
-                    
-                    <span>Exit presentation</span>
-                    <span class="shortcut-key">Esc</span>
-                    
-                    <span>Toggle Theme (Dark/Light)</span>
-                    <span class="shortcut-key">Ctrl + D</span>
-                    
-                    <span>Toggle Laser Pointer</span>
-                    <span class="shortcut-key">L</span>
-
-                    <span>Toggle Speaker Notes</span>
-                    <span class="shortcut-key">N</span>
-                </div>
-            </div>
-            <div class="modal-footer" style="justify-content: flex-end;">
-                <button class="btn-filled-google" onclick="closeShortcutsModal()">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Float tooltips for citations -->
-    <div class="citation-tooltip" id="citationTooltip">
-        <div class="citation-tooltip-header" id="citationTooltipHeader">Citation Detail</div>
-        <div id="citationTooltipContent">Citation citation details here.</div>
-    </div>
-
-    <!-- Toast Notifications area -->
-    <div class="toast-container" id="toastContainer"></div>
 
 
     <!-- Slides Logic -->
@@ -2208,7 +2473,6 @@
         let currentSlide = 0;
         let playInterval = null;
         let isPlaying = false;
-        let laserActive = false;
         let notesVisible = false; // Speaker notes hidden by default; only shown in presentation mode or when toggled on
         
         const slides = document.querySelectorAll('.slide');
@@ -2222,7 +2486,7 @@
         const canvasViewport = document.getElementById('canvasViewport');
         const slideSidebar = document.getElementById('slideSidebar');
         const sidebarToggleRibbon = document.getElementById('sidebarToggleRibbon');
-        const presenterToolbar = document.getElementById('presenterToolbar');
+
 
         // Citations references database
         const citationsDb = {
@@ -2236,6 +2500,12 @@
 
         // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
+            // Protect Material Icons from browser translation tools
+            document.querySelectorAll('.material-symbols-rounded').forEach(el => {
+                el.setAttribute('translate', 'no');
+                el.classList.add('notranslate');
+            });
+
             renderThumbnails();
             updateSlides();
             resizeSlideCanvas();
@@ -2256,8 +2526,10 @@
 
         // Responsive text-scaler for canvas 16:9 box
         function resizeSlideCanvas() {
-            const containerWidth = canvasContainer.clientWidth - 48; // Padding
-            const containerHeight = canvasContainer.clientHeight - 48;
+            const isFullscreen = canvasContainer.classList.contains('fullscreen-view');
+            const padding = isFullscreen ? 0 : 48;
+            const containerWidth = canvasContainer.clientWidth - padding;
+            const containerHeight = canvasContainer.clientHeight - padding;
             
             const targetRatio = 16 / 9;
             let width = containerWidth;
@@ -2367,12 +2639,7 @@
                 presenterNotesBody.scrollTop = 0;
             }
 
-            // Sync counter in presenter mode overlay
-            document.getElementById('pCounter').innerText = `Slide ${currentSlide + 1} of ${slides.length}`;
-            
-            // Enable/Disable overlay navigation buttons
-            document.getElementById('pPrevBtn').disabled = currentSlide === 0;
-            document.getElementById('pNextBtn').disabled = currentSlide === slides.length - 1;
+
 
             // Close tooltip if open
             closeCitationTooltip();
@@ -2421,156 +2688,18 @@
 
         // Auto-play timer slideshow logic
         function togglePlay() {
-            const btn = document.getElementById('pPlayBtn');
             if (isPlaying) {
                 clearInterval(playInterval);
                 playInterval = null;
-                btn.innerText = 'play_arrow';
                 isPlaying = false;
                 showToast('Autoplay paused');
             } else {
-                btn.innerText = 'pause';
                 isPlaying = true;
                 showToast('Autoplay enabled (5 second cycles)');
                 playInterval = setInterval(() => {
                     nextSlide();
                 }, 5000);
             }
-            btn.classList.toggle('active', isPlaying);
-        }
-
-        // Laser pointer interactive Canvas trail logic
-        const laserCanvas = document.getElementById('laser-canvas');
-        const ctx = laserCanvas.getContext('2d');
-        let points = [];
-        let mouseX = 0, mouseY = 0;
-        let isMouseMoving = false;
-
-        function toggleLaserPointer() {
-            laserActive = !laserActive;
-            const btn = document.getElementById('pLaserBtn');
-            btn.classList.toggle('active', laserActive);
-            canvasViewport.classList.toggle('laser-active', laserActive);
-            
-            if (laserActive) {
-                showToast('Laser Pointer active');
-                setupLaserEvents();
-            } else {
-                removeLaserEvents();
-            }
-        }
-
-        function setupLaserEvents() {
-            points = [];
-            canvasViewport.addEventListener('mousemove', onLaserMove);
-            canvasViewport.addEventListener('mouseenter', onLaserEnter);
-            canvasViewport.addEventListener('mouseleave', onLaserLeave);
-            laserCanvas.width = canvasViewport.clientWidth;
-            laserCanvas.height = canvasViewport.clientHeight;
-            requestAnimationFrame(drawLaserTrail);
-        }
-
-        function removeLaserEvents() {
-            canvasViewport.removeEventListener('mousemove', onLaserMove);
-            canvasViewport.removeEventListener('mouseenter', onLaserEnter);
-            canvasViewport.removeEventListener('mouseleave', onLaserLeave);
-            ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
-        }
-
-        function onLaserMove(e) {
-            const rect = canvasViewport.getBoundingClientRect();
-            // Store coordinates normalized to canvas resolution
-            mouseX = (e.clientX - rect.left) * (laserCanvas.width / rect.width);
-            mouseY = (e.clientY - rect.top) * (laserCanvas.height / rect.height);
-            isMouseMoving = true;
-            
-            points.push({
-                x: mouseX,
-                y: mouseY,
-                age: 0
-            });
-        }
-
-        function onLaserEnter() {
-            laserCanvas.style.opacity = 1;
-        }
-
-        function onLaserLeave() {
-            laserCanvas.style.opacity = 0;
-            points = [];
-        }
-
-        function drawLaserTrail() {
-            if (!laserActive) return;
-            
-            ctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
-            
-            // Adjust canvas resolution dynamically if resized
-            if (laserCanvas.width !== canvasViewport.clientWidth || laserCanvas.height !== canvasViewport.clientHeight) {
-                laserCanvas.width = canvasViewport.clientWidth;
-                laserCanvas.height = canvasViewport.clientHeight;
-            }
-
-            // Update & Draw points
-            if (points.length > 1) {
-                ctx.beginPath();
-                ctx.moveTo(points[0].x, points[0].y);
-                
-                for (let i = 1; i < points.length; i++) {
-                    const xc = (points[i].x + points[i - 1].x) / 2;
-                    const yc = (points[i].y + points[i - 1].y) / 2;
-                    ctx.quadraticCurveTo(points[i - 1].x, points[i - 1].y, xc, yc);
-                }
-                
-                ctx.strokeStyle = 'rgba(219, 68, 55, 0.4)';
-                ctx.lineWidth = 8;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(points[0].x, points[0].y);
-                for (let i = 1; i < points.length; i++) {
-                    const xc = (points[i].x + points[i - 1].x) / 2;
-                    const yc = (points[i].y + points[i - 1].y) / 2;
-                    ctx.quadraticCurveTo(points[i - 1].x, points[i - 1].y, xc, yc);
-                }
-                ctx.strokeStyle = 'rgba(219, 68, 55, 0.8)';
-                ctx.lineWidth = 3;
-                ctx.stroke();
-            }
-
-            // Draw leading laser dot
-            if (points.length > 0) {
-                const head = points[points.length - 1];
-                
-                // Outer glow
-                const gradient = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 8);
-                gradient.addColorStop(0, '#ffffff');
-                gradient.addColorStop(0.2, '#db4437');
-                gradient.addColorStop(1, 'rgba(219, 68, 55, 0)');
-                
-                ctx.beginPath();
-                ctx.arc(head.x, head.y, 8, 0, Math.PI * 2);
-                ctx.fillStyle = gradient;
-                ctx.fill();
-
-                // Core dot
-                ctx.beginPath();
-                ctx.arc(head.x, head.y, 3, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.fill();
-            }
-
-            // Age points
-            for (let i = 0; i < points.length; i++) {
-                points[i].age += 1.5;
-            }
-
-            // Filter out old points
-            points = points.filter(p => p.age < 25);
-
-            requestAnimationFrame(drawLaserTrail);
         }
 
         // Fullscreen Mode Controls
@@ -2582,7 +2711,6 @@
 
             const container = document.getElementById('canvasContainer');
             container.classList.add('fullscreen-view');
-            presenterToolbar.classList.add('visible');
 
             // Speaker notes stay hidden by default while presenting; press N (or the notes button) to show them.
             applyNotesVisibility();
@@ -2608,7 +2736,6 @@
         function exitPresentation() {
             const container = document.getElementById('canvasContainer');
             container.classList.remove('fullscreen-view');
-            presenterToolbar.classList.remove('visible');
 
             // Reset speaker notes to the hidden default when returning to the editor.
             notesVisible = false;
@@ -2616,9 +2743,6 @@
             
             if (isPlaying) {
                 togglePlay();
-            }
-            if (laserActive) {
-                toggleLaserPointer();
             }
 
             try {
@@ -2652,11 +2776,7 @@
                 notesToggleBtn.title = notesVisible ? 'Hide speaker notes (N)' : 'Show speaker notes (N)';
                 notesToggleBtn.classList.toggle('active', notesVisible);
             }
-            const pNotesBtn = document.getElementById('pNotesBtn');
-            if (pNotesBtn) {
-                pNotesBtn.innerText = notesVisible ? 'speaker_notes' : 'speaker_notes_off';
-                pNotesBtn.classList.toggle('active', notesVisible);
-            }
+
         }
 
         function toggleNotes() {
@@ -2682,11 +2802,6 @@
             if (e.ctrlKey && e.key === 'd') {
                 e.preventDefault();
                 toggleTheme();
-            }
-
-            // L to toggle laser pointer when presenting
-            if (e.key.toLowerCase() === 'l' && canvasContainer.classList.contains('fullscreen-view')) {
-                toggleLaserPointer();
             }
 
             // N to toggle speaker notes (keeps them off any mirrored/HDMI display)
@@ -2722,11 +2837,11 @@
             tooltipContent.innerText = citationText;
             
             const rect = event.target.getBoundingClientRect();
-            const canvasRect = canvasViewport.getBoundingClientRect();
+            const containerRect = canvasContainer.getBoundingClientRect();
             
-            // Calculate coordinates relative to canvas boundary
-            const left = rect.left - canvasRect.left + (rect.width / 2);
-            const top = rect.top - canvasRect.top + rect.height + 8;
+            // Calculate coordinates relative to canvas container boundary
+            const left = rect.left - containerRect.left + (rect.width / 2);
+            const top = rect.top - containerRect.top + rect.height + 8;
             
             tooltip.style.left = left + 'px';
             tooltip.style.top = top + 'px';
