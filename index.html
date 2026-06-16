@@ -1743,6 +1743,77 @@
                 transform: none !important;
                 visibility: visible !important;
             }
+
+            /* --- Title slide 3D card stack: flatten for PDF --- */
+            /* Print renderers ignore perspective/translateZ and disable animations, which
+               collapses the 3D stack into overlapping, overflowing cards. Rebuild it as a
+               clean, flat vertical list so it stays inside the slide and reads correctly. */
+            .title-visual-container {
+                position: absolute !important;
+                right: 3.5% !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                width: 17em !important;
+                height: auto !important;
+                perspective: none !important;
+                display: block !important;
+                opacity: 1 !important;
+                animation: none !important;
+                z-index: 2 !important;
+            }
+
+            .card-stack {
+                position: relative !important;
+                transform: none !important;
+                transform-style: flat !important;
+                width: 100% !important;
+                height: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.6em !important;
+            }
+
+            .floating-card {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                transform: none !important;
+                animation: none !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 0.7em !important;
+                padding: 0.6em 0.8em !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                box-shadow: none !important;
+                border-radius: 0.9em !important;
+            }
+
+            .floating-card::after {
+                display: none !important;
+            }
+
+            .card-icon {
+                margin: 0 !important;
+                flex-shrink: 0 !important;
+                width: 2.2em !important;
+                height: 2.2em !important;
+                font-size: 1.1em !important;
+                box-shadow: none !important;
+            }
+
+            .card-content h4 {
+                margin-bottom: 0.1em !important;
+                font-size: 0.95em !important;
+            }
+
+            .card-content p {
+                font-size: 0.68em !important;
+                line-height: 1.35 !important;
+            }
             
             /* Force precise color rendering in PDF */
             * {
@@ -1945,7 +2016,7 @@
                     <!-- ================================================================ -->
                     <!-- SLIDE 2: Table of Contents / Overview -->
                     <!-- ================================================================ -->
-                    <div class="slide" data-notes="This is our roadmap for the presentation. Culture and cultural identity are important concepts that help explain how people live, interact, and understand themselves within society. We organized the discussion into four parts. Part I defines culture and looks at its elements and characteristics. Part II explains what cultural identity is and its components. Part III explores the relationship between culture and identity, the factors that influence identity, and why these concepts are important. Part IV examines culture and cultural identity in modern society and ends with our conclusion.">
+                    <div class="slide" data-notes="This is our roadmap for the presentation. Culture and cultural identity are important concepts that help explain how people live, interact, and understand themselves within society. We organized the discussion into four parts. Part I defines culture and looks at its elements and characteristics. Part II explains what cultural identity is and its components. Part III explores the relationship between culture and identity, the factors that influence identity, and why these concepts are important. Part IV examines culture and cultural identity in modern society, the challenges and causes that affect them, who is most affected and our own experience, the effects on culture, society, and the world, and ends with our conclusion.">
                         <h2>Presentation Overview</h2>
                         <p style="margin-bottom: 1em;">A structured journey through culture, cultural identity, and why they matter:</p>
                         <div class="grid-layout">
@@ -1980,12 +2051,13 @@
                             </div>
                             <div class="glass-panel" style="border-left: 4px solid var(--google-green);">
                                 <h3 style="color: var(--google-green); display: flex; align-items: center; gap: 8px;">
-                                    <span class="material-symbols-rounded">public</span> Part IV: In the Modern World
+                                    <span class="material-symbols-rounded">public</span> Part IV: Challenges & The Modern World
                                 </h3>
                                 <ul style="font-size: 0.95em;">
                                     <li>Culture & Identity in Modern Society</li>
-                                    <li>Conclusion</li>
-                                    <li>References</li>
+                                    <li>Challenges, Causes & Who Is Affected</li>
+                                    <li>Effects on Culture, Society & the World</li>
+                                    <li>Conclusion & References</li>
                                 </ul>
                             </div>
                         </div>
@@ -2281,7 +2353,112 @@
                     </div>
 
                     <!-- ================================================================ -->
-                    <!-- SLIDE 12: Conclusion -->
+                    <!-- SLIDE 12: Challenges to Culture & Cultural Identity (Problems & Causes) -->
+                    <!-- ================================================================ -->
+                    <div class="slide" data-notes="As cultures interact more in a diverse, multicultural world, culture and cultural identity face several problems. The first set is the problems themselves: cultural erosion, where traditions and local languages are slowly lost; identity confusion, especially among young people who are caught between local and global culture; discrimination, stereotyping, and prejudice toward certain cultural groups; and cultural assimilation, where minority cultures are absorbed by a dominant culture. The second set is the causes. These problems are driven mainly by globalization and the rapid spread of foreign culture, by migration both abroad and to the cities, by the dominance of media and technology that is often Western or foreign, and by the weak transmission of culture from one generation to the next. In short: culture is dynamic, but when change happens too fast and traditions are not passed on, cultural identity becomes harder to protect.">
+                        <h2>Challenges to Culture &amp; Cultural Identity</h2>
+                        <p style="margin-bottom: 1em;">In a diverse, multicultural world, culture and cultural identity face real problems <span class="cite-chip" onclick="showCitation('1', event)">[cite: 1]</span>:</p>
+                        <div class="grid-layout">
+                            <div class="glass-panel" style="border-left: 4px solid var(--google-red);">
+                                <h3 style="color: var(--google-red); display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-symbols-rounded">warning</span> The Problems
+                                </h3>
+                                <ul style="font-size: 0.95em; margin-top: 0.5em;">
+                                    <li><strong>Cultural erosion</strong> — loss of traditions and local languages</li>
+                                    <li><strong>Identity confusion</strong>, especially among the youth</li>
+                                    <li><strong>Discrimination</strong>, stereotyping, and prejudice</li>
+                                    <li><strong>Cultural assimilation</strong> — minority cultures absorbed by dominant ones</li>
+                                </ul>
+                            </div>
+                            <div class="glass-panel" style="border-left: 4px solid var(--google-yellow);">
+                                <h3 style="color: var(--google-yellow); display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-symbols-rounded">troubleshoot</span> The Causes
+                                </h3>
+                                <ul style="font-size: 0.95em; margin-top: 0.5em;">
+                                    <li><strong>Globalization</strong> and the spread of foreign culture</li>
+                                    <li><strong>Migration</strong> — both abroad and to the cities</li>
+                                    <li>Dominance of <strong>media and technology</strong> (often foreign content)</li>
+                                    <li><strong>Weak transmission</strong> of culture across generations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-footer-italics">
+                            Culture is dynamic — but when change is too fast and traditions are not passed on, cultural identity becomes harder to protect.
+                        </div>
+                    </div>
+
+                    <!-- ================================================================ -->
+                    <!-- SLIDE 13: Who Is Affected & Our Own Experience -->
+                    <!-- ================================================================ -->
+                    <div class="slide" data-notes="It is important to ask who is most affected by these problems, and to reflect on our own experience. Those most affected include the youth, who are caught between local and global culture; indigenous and minority groups, who are most at risk of losing their heritage and language; migrant families and Overseas Filipino Workers, who must adapt to new cultures while trying to keep their own; and ultimately entire communities and nations whose shared identity is at stake. As for our own experience as Filipino students: we often mix Taglish and are drawn to foreign trends such as K-pop, anime, and Western media; some of us are less fluent in our regional languages like Ilocano, Cebuano, or Hiligaynon; and we feel both proud of our Filipino identity and pulled toward global culture at the same time. This shows that culture really is dynamic and that cultural identity is something we constantly negotiate in everyday life — which means protecting it is a shared, everyday responsibility.">
+                        <h2>Who Is Affected &amp; Our Own Experience</h2>
+                        <div class="grid-layout">
+                            <div class="glass-panel" style="border-left: 4px solid var(--google-blue);">
+                                <h3 style="color: var(--google-blue); display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-symbols-rounded">groups</span> Who Is Most Affected
+                                </h3>
+                                <ul style="font-size: 0.95em; margin-top: 0.5em;">
+                                    <li><strong>The youth</strong> — caught between local and global culture</li>
+                                    <li><strong>Indigenous &amp; minority groups</strong> — most at risk of losing heritage</li>
+                                    <li><strong>Migrant families &amp; OFWs</strong> — adapting to new cultures</li>
+                                    <li><strong>Communities &amp; nations</strong> — their shared identity is at stake</li>
+                                </ul>
+                            </div>
+                            <div class="glass-panel" style="border-left: 4px solid var(--google-green);">
+                                <h3 style="color: var(--google-green); display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-symbols-rounded">forum</span> Our Experience as Students
+                                </h3>
+                                <ul style="font-size: 0.95em; margin-top: 0.5em;">
+                                    <li>We often mix <strong>Taglish</strong> and follow foreign trends (K-pop, anime, Western media)</li>
+                                    <li>Some of us are <strong>less fluent</strong> in our regional languages</li>
+                                    <li>We feel <strong>proud of being Filipino</strong> yet pulled toward global culture</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="slide-footer-italics">
+                            These experiences show that protecting cultural identity is a shared, everyday responsibility.
+                        </div>
+                    </div>
+
+                    <!-- ================================================================ -->
+                    <!-- SLIDE 14: Effects on Culture, Society & the World -->
+                    <!-- ================================================================ -->
+                    <div class="slide" data-notes="Finally, we analyze how these challenges affect culture, society, and the world on different levels. On worldview, greater cultural interaction broadens our perspective and makes us more open-minded, but it can also weaken pride in our own local way of seeing the world. On social life, services, and the economy, migration reshapes families and the demand for social services, while cultural tourism, OFW remittances, and creative industries make culture an important part of the economy. On how others see us, Filipino hospitality, resilience, and a strong global diaspora give our country a positive image abroad. And on the global community, a strong, confident cultural identity is what allows us to share our heritage and take part in the global community without losing who we are. The key idea is balance: we appreciate other cultures while keeping our own cultural heritage alive.">
+                        <h2>Effects on Culture, Society &amp; the World</h2>
+                        <p style="margin-bottom: 1em;">These challenges affect us on several levels <span class="cite-chip" onclick="showCitation('1', event)">[cite: 1]</span>:</p>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2em; margin-top: 0.5em;">
+                            <div class="glass-panel" style="border-top: 4px solid var(--google-blue);">
+                                <h3 style="color: var(--google-blue); display: flex; align-items: center; gap: 8px; font-size: 1.05em;">
+                                    <span class="material-symbols-rounded">visibility</span> Worldview
+                                </h3>
+                                <p style="font-size: 0.88em; margin: 0; line-height: 1.5;">Broadens our perspective and openness — but can weaken pride in our local way of seeing the world.</p>
+                            </div>
+                            <div class="glass-panel" style="border-top: 4px solid var(--chip-text-purple);">
+                                <h3 style="color: var(--chip-text-purple); display: flex; align-items: center; gap: 8px; font-size: 1.05em;">
+                                    <span class="material-symbols-rounded">handshake</span> Society &amp; Economy
+                                </h3>
+                                <p style="font-size: 0.88em; margin: 0; line-height: 1.5;">Migration reshapes families and social services, while cultural tourism, OFW remittances, and creative industries drive the economy.</p>
+                            </div>
+                            <div class="glass-panel" style="border-top: 4px solid var(--google-green);">
+                                <h3 style="color: var(--google-green); display: flex; align-items: center; gap: 8px; font-size: 1.05em;">
+                                    <span class="material-symbols-rounded">public</span> How Others See Us
+                                </h3>
+                                <p style="font-size: 0.88em; margin: 0; line-height: 1.5;">Filipino hospitality, resilience, and a strong diaspora give us a positive image around the world.</p>
+                            </div>
+                            <div class="glass-panel" style="border-top: 4px solid var(--google-red);">
+                                <h3 style="color: var(--google-red); display: flex; align-items: center; gap: 8px; font-size: 1.05em;">
+                                    <span class="material-symbols-rounded">language</span> The Global Community
+                                </h3>
+                                <p style="font-size: 0.88em; margin: 0; line-height: 1.5;">A strong cultural identity lets us share our heritage and join the global community without losing who we are.</p>
+                            </div>
+                        </div>
+                        <div class="slide-footer-italics">
+                            The key is balance — appreciate other cultures while keeping our own cultural heritage alive.
+                        </div>
+                    </div>
+
+                    <!-- ================================================================ -->
+                    <!-- SLIDE 15: Conclusion -->
                     <!-- ================================================================ -->
                     <div class="slide" data-notes="To conclude: culture and cultural identity shape how people think, behave, communicate, and connect with others. Culture provides the traditions, values, and practices, while cultural identity gives individuals a sense of belonging and self-understanding. Understanding these concepts helps create respectful, inclusive, and culturally aware communities in an increasingly interconnected world.">
                         <h2>Conclusion</h2>
@@ -2306,9 +2483,9 @@
                     </div>
 
                     <!-- ================================================================ -->
-                    <!-- SLIDE 13: Thank You & References -->
+                    <!-- SLIDE 16: Thank You & References -->
                     <!-- ================================================================ -->
-                    <div class="slide" data-layout="title" data-notes="Thank you for listening to our presentation. We covered what culture is, its elements and characteristics, what cultural identity is and its components, the relationship between the two, the factors that influence identity, the importance of these concepts on a personal, social, and global level, culture and cultural identity in modern society, and our conclusion. The references used in this presentation are listed on this slide. If you have any questions, we are happy to discuss them.">
+                    <div class="slide" data-layout="title" data-notes="Thank you for listening to our presentation. We covered what culture is, its elements and characteristics, what cultural identity is and its components, the relationship between the two, the factors that influence identity, the importance of these concepts on a personal, social, and global level, culture and cultural identity in modern society, the challenges and causes affecting culture and identity, who is affected and our own experience, the effects on culture, society, and the world, and our conclusion. The references used in this presentation are listed on this slide. If you have any questions, we are happy to discuss them.">
                         <div class="slide-banner-badge" style="background-color: var(--chip-bg-green); color: var(--chip-text-green);">
                             <span class="material-symbols-rounded" style="font-size: 16px;">check_circle</span>
                             End of Presentation
