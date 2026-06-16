@@ -2209,7 +2209,7 @@
         let playInterval = null;
         let isPlaying = false;
         let laserActive = false;
-        let notesVisible = true; // Presenter notes shown by default (editor panel + fullscreen overlay)
+        let notesVisible = false; // Speaker notes hidden by default; only shown in presentation mode or when toggled on
         
         const slides = document.querySelectorAll('.slide');
         const docTitle = document.getElementById('docTitle');
@@ -2285,8 +2285,6 @@
         function renderThumbnails() {
             sidebarSlideList.innerHTML = '';
             slides.forEach((slide, index) => {
-                const title = slide.querySelector('h1, h2')?.innerText || `Slide ${index + 1}`;
-                
                 const thumb = document.createElement('div');
                 thumb.className = `sidebar-thumb ${index === currentSlide ? 'active' : ''}`;
                 thumb.setAttribute('data-index', index);
@@ -2313,7 +2311,6 @@
                             ${slideClone.outerHTML}
                         </div>
                         <div class="thumb-overlay">
-                            <div class="thumb-title">${title}</div>
                             <div class="thumb-preview-icons">
                                 ${iconHtml}
                             </div>
@@ -2587,8 +2584,7 @@
             container.classList.add('fullscreen-view');
             presenterToolbar.classList.add('visible');
 
-            // Show the presenter speaker-notes overlay by default while presenting.
-            notesVisible = true;
+            // Speaker notes stay hidden by default while presenting; press N (or the notes button) to show them.
             applyNotesVisibility();
 
             // Try to trigger native fullscreen API, swallow errors if blocked
@@ -2614,7 +2610,8 @@
             container.classList.remove('fullscreen-view');
             presenterToolbar.classList.remove('visible');
 
-            // Keep the current notes preference; reflect it on the editor panel.
+            // Reset speaker notes to the hidden default when returning to the editor.
+            notesVisible = false;
             applyNotesVisibility();
             
             if (isPlaying) {
