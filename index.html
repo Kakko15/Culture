@@ -1824,6 +1824,607 @@
             }
         }
 
+        /* ================================================================ */
+        /* MOBILE RESPONSIVE STYLES                                         */
+        /* ================================================================ */
+
+        /* --- Tablet & Small Desktop (max-width: 1024px) --- */
+        @media screen and (max-width: 1024px) {
+            .slide-sidebar {
+                width: 200px;
+            }
+
+            .thumb-preview-container {
+                transform: scale(0.165);
+            }
+
+            .doc-title-input {
+                width: 280px;
+            }
+
+            .canvas-container {
+                padding: 24px;
+            }
+        }
+
+        /* --- Tablet Portrait & Large Phones (max-width: 768px) --- */
+        @media screen and (max-width: 768px) {
+            .google-header {
+                height: auto;
+                min-height: 52px;
+                padding: 6px 10px;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .header-left {
+                gap: 8px;
+                min-width: 0;
+                flex: 1;
+            }
+
+            .logo-container svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .doc-details {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .doc-title-input {
+                width: 100%;
+                max-width: 220px;
+                font-size: 15px;
+                padding: 2px 4px;
+            }
+
+            .title-row {
+                gap: 4px;
+            }
+
+            /* Hide star, folder, cloud icons on mobile */
+            #btnStar, #btnMove, #btnCloud {
+                display: none;
+            }
+
+            .menu-row {
+                display: none;
+            }
+
+            .header-right {
+                gap: 6px;
+            }
+
+            /* Hide non-essential header-right buttons */
+            .header-right > .icon-btn-small[title="Comments history"],
+            .header-right > #notesToggleBtn {
+                display: none;
+            }
+
+            .btn-share {
+                padding: 8px 12px;
+                font-size: 13px;
+                gap: 4px;
+            }
+
+            .btn-share .material-symbols-rounded {
+                font-size: 16px !important;
+            }
+
+            /* Hide share text, keep icon */
+            .btn-share {
+                padding: 8px 10px;
+            }
+
+            .present-pill-group .btn-present-main {
+                padding: 6px 10px;
+                font-size: 13px;
+                gap: 4px;
+            }
+
+            /* Hide "Present" text on mobile */
+            .btn-present-main {
+                font-size: 0 !important;
+            }
+
+            .btn-present-main .material-symbols-rounded {
+                font-size: 20px;
+            }
+
+            .btn-present-arrow {
+                padding: 6px 8px;
+            }
+
+            .avatar {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+            }
+
+            /* Sidebar: hidden by default, overlay when open */
+            .slide-sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                width: 220px;
+                z-index: 100;
+                box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                border-right: none;
+            }
+
+            .slide-sidebar:not(.collapsed) {
+                transform: translateX(0);
+            }
+
+            .slide-sidebar.collapsed {
+                transform: translateX(-100%);
+                width: 220px;
+                border-right: none;
+            }
+
+            /* Mobile sidebar overlay backdrop */
+            .slide-sidebar:not(.collapsed)::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 220px;
+                width: calc(100vw - 220px);
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.3);
+                z-index: 99;
+            }
+
+            .thumb-preview-container {
+                transform: scale(0.18);
+            }
+
+            .sidebar-toggle-ribbon {
+                width: 28px;
+                height: 44px;
+                z-index: 8;
+            }
+
+            /* Workspace */
+            .workspace {
+                height: calc(100vh - 52px);
+            }
+
+            .canvas-container {
+                padding: 12px;
+            }
+
+            /* Speaker notes panel */
+            .speaker-notes-panel {
+                height: 100px;
+                padding: 10px 16px;
+            }
+
+            /* Slide internal content */
+            .slide {
+                padding: 2em 2.5em;
+            }
+
+            .slide h1 {
+                font-size: 2.6em;
+            }
+
+            .slide h2 {
+                font-size: 1.8em;
+                margin-bottom: 0.4em;
+            }
+
+            .slide p {
+                font-size: 0.95em;
+            }
+
+            .slide li {
+                font-size: 0.88em;
+            }
+
+            /* Grid layouts: keep 2 columns but tighter */
+            .grid-layout {
+                gap: 0.8em;
+            }
+
+            .glass-panel {
+                padding: 0.8em 1em;
+            }
+
+            .glass-panel h3 {
+                font-size: 1.1em;
+            }
+
+            /* Title slide adjustments */
+            .title-slide-heading {
+                font-size: 2.8em !important;
+            }
+
+            .title-left-content {
+                width: 55%;
+            }
+
+            .title-visual-container {
+                width: 18em;
+                height: 20em;
+            }
+
+            /* Layers grid */
+            .slide-layers-grid {
+                gap: 0.7em;
+            }
+
+            .layer-card {
+                padding: 0.7em 0.8em;
+            }
+
+            /* Toast */
+            .toast-container {
+                left: 12px;
+                bottom: 12px;
+                right: 12px;
+            }
+
+            .google-toast {
+                min-width: unset;
+                width: 100%;
+                font-size: 13px;
+                padding: 12px 16px;
+            }
+
+            /* Modal */
+            .google-modal {
+                width: 94%;
+                padding: 18px;
+                border-radius: 20px;
+            }
+
+            .modal-title {
+                font-size: 17px;
+            }
+        }
+
+        /* --- Phone (max-width: 480px) --- */
+        @media screen and (max-width: 480px) {
+            .google-header {
+                padding: 4px 8px;
+                min-height: 48px;
+            }
+
+            .doc-title-input {
+                max-width: 150px;
+                font-size: 14px;
+            }
+
+            .header-right {
+                gap: 4px;
+            }
+
+            /* Hide share button text */
+            .btn-share {
+                font-size: 0;
+                padding: 8px;
+                gap: 0;
+            }
+
+            .btn-share .material-symbols-rounded {
+                font-size: 18px !important;
+            }
+
+            .present-pill-group .btn-present-arrow {
+                display: none;
+            }
+
+            .avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            /* Canvas */
+            .canvas-container {
+                padding: 6px;
+            }
+
+            .workspace {
+                height: calc(100vh - 48px);
+            }
+
+            /* Slides */
+            .slide {
+                padding: 1.5em 1.8em;
+            }
+
+            .slide h1 {
+                font-size: 2.2em;
+            }
+
+            .slide h2 {
+                font-size: 1.5em;
+                margin-bottom: 0.3em;
+                padding-bottom: 0.15em;
+            }
+
+            .slide p {
+                font-size: 0.85em;
+                margin-bottom: 0.4em;
+                line-height: 1.45;
+            }
+
+            .slide li {
+                font-size: 0.8em;
+                margin-bottom: 0.15em;
+                line-height: 1.4;
+            }
+
+            .slide ul {
+                margin-left: 1.2em;
+                margin-bottom: 0.3em;
+            }
+
+            /* Grid layouts: stack to single column on phone */
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 0.6em;
+            }
+
+            .glass-panel {
+                padding: 0.6em 0.8em;
+                border-radius: 12px;
+            }
+
+            .glass-panel h3 {
+                font-size: 0.95em;
+                margin-bottom: 0.3em;
+            }
+
+            .glass-panel p,
+            .glass-panel li {
+                font-size: 0.78em !important;
+            }
+
+            /* Title slide: stack vertically */
+            .title-slide-heading {
+                font-size: 2.2em !important;
+            }
+
+            .title-left-content {
+                width: 100%;
+            }
+
+            .title-visual-container {
+                display: none;
+            }
+
+            /* Team members */
+            .team-members-container {
+                margin-top: 1em;
+                padding-top: 0.8em;
+                gap: 0.4em;
+            }
+
+            .team-member-row {
+                gap: 0.6em;
+            }
+
+            .team-member-pill {
+                padding: 0.4em 0.8em !important;
+                margin-top: 0.2em;
+            }
+
+            .member-name {
+                font-size: 0.75em;
+            }
+
+            .member-role {
+                font-size: 0.6em;
+            }
+
+            /* Layers grid: stack */
+            .slide-layers-grid {
+                grid-template-columns: 1fr;
+                gap: 0.5em;
+            }
+
+            .layer-card {
+                padding: 0.6em 0.7em;
+                border-radius: 8px;
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 0.6em;
+            }
+
+            .layer-icon {
+                margin: 0 !important;
+                flex-shrink: 0;
+            }
+
+            .layer-title {
+                font-size: 0.85em;
+                margin-bottom: 0;
+            }
+
+            .layer-card p {
+                font-size: 0.72em !important;
+                margin: 0 !important;
+            }
+
+            /* References on thank-you slide */
+            .slide ul[style*="columns: 2"] {
+                columns: 1 !important;
+            }
+
+            /* Slide banner badge */
+            .slide-banner-badge {
+                font-size: 0.65em;
+                padding: 3px 8px;
+            }
+
+            /* Speaker notes */
+            .speaker-notes-panel {
+                height: 80px;
+                padding: 8px 12px;
+            }
+
+            .notes-header {
+                font-size: 11px;
+                margin-bottom: 4px;
+            }
+
+            .notes-textarea {
+                font-size: 12px;
+            }
+
+            /* Slide footer italics */
+            .slide-footer-italics {
+                font-size: 0.65em;
+                margin-top: 0.4em;
+                padding-top: 0.3em;
+            }
+
+            /* Citation chip */
+            .cite-chip {
+                font-size: 0.65em;
+                padding: 1px 4px;
+            }
+
+            /* Citation tooltip */
+            .citation-tooltip {
+                max-width: 260px;
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+
+            /* Modal */
+            .google-modal {
+                width: 96%;
+                padding: 16px;
+                border-radius: 16px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-title {
+                font-size: 15px;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .share-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .share-user-name {
+                font-size: 13px;
+            }
+
+            .share-user-email {
+                font-size: 11px;
+            }
+
+            /* Shortcut grid */
+            .shortcut-grid {
+                font-size: 12px;
+                gap: 8px;
+            }
+
+            /* Fullscreen presenter notes */
+            .presenter-notes-overlay {
+                padding: 10px 16px 14px;
+                max-height: 30vh;
+            }
+
+            .presenter-notes-overlay .pn-body {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* --- Very Small Phones (max-width: 360px) --- */
+        @media screen and (max-width: 360px) {
+            .doc-title-input {
+                max-width: 110px;
+                font-size: 13px;
+            }
+
+            .btn-share {
+                display: none;
+            }
+
+            .canvas-container {
+                padding: 4px;
+            }
+
+            .slide {
+                padding: 1.2em 1.4em;
+            }
+
+            .slide h1 {
+                font-size: 1.8em;
+            }
+
+            .slide h2 {
+                font-size: 1.3em;
+            }
+
+            .slide p {
+                font-size: 0.78em;
+            }
+
+            .slide li {
+                font-size: 0.72em;
+            }
+
+            .title-slide-heading {
+                font-size: 1.8em !important;
+            }
+        }
+
+        /* --- Touch-friendly hit targets --- */
+        @media (hover: none) and (pointer: coarse) {
+            .icon-btn-small {
+                width: 36px;
+                height: 36px;
+            }
+
+            .menu-item {
+                padding: 8px 12px;
+            }
+
+            .dropdown-row {
+                padding: 10px 16px;
+                min-height: 44px;
+            }
+
+            .sidebar-thumb {
+                padding: 4px 0;
+            }
+
+            /* Disable hover effects on touch */
+            .glass-panel:hover {
+                transform: none;
+            }
+
+            .floating-card:hover {
+                transform: none;
+            }
+
+            .card-stack:hover {
+                transform: rotateY(-25deg) rotateX(15deg) rotateZ(-5deg);
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -3096,6 +3697,51 @@
             a.click();
             showToast('Document downloaded successfully');
         }
+
+        // --- Touch Swipe Navigation for Mobile ---
+        (function() {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+            const swipeThreshold = 50;
+
+            const swipeTarget = document.getElementById('canvasContainer');
+
+            swipeTarget.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            swipeTarget.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+
+                // Only trigger horizontal swipe if it's more horizontal than vertical
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > swipeThreshold) {
+                    if (diffX < 0) {
+                        nextSlide(); // Swipe left = next
+                    } else {
+                        prevSlide(); // Swipe right = previous
+                    }
+                }
+            }
+        })();
+
+        // --- Auto-collapse sidebar on mobile ---
+        (function() {
+            if (window.innerWidth <= 768) {
+                slideSidebar.classList.add('collapsed');
+                sidebarToggleRibbon.style.display = 'flex';
+                sidebarToggleRibbon.style.left = '0';
+            }
+        })();
     </script>
 </body>
 </html>
